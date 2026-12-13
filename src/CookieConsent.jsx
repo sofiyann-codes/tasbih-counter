@@ -3,15 +3,33 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import "./CookieConsent.css";
 
-const GA_ID = "G-BFM6ZHYGW8";
+// Website domains
 const LIVE_DOMAIN = "tasbih-counter-1ny.pages.dev";
 
-function enableAnalytics() {
-  if (window.location.hostname !== LIVE_DOMAIN) return;
+const TEST_DOMAIN =
+  "privacy-preview.tasbih-counter-1ny.pages.dev";
 
+// Current website hostname
+const hostname = window.location.hostname;
+
+// Select Analytics ID based on environment
+const GA_ID =
+  hostname === LIVE_DOMAIN
+    ? "G-BFM6ZHYGW8"
+    : hostname === TEST_DOMAIN
+    ? "G-V7B0YPGDVT"
+    : null;
+
+// Enable Google Analytics
+function enableAnalytics() {
+  // Disable Analytics on localhost and other domains
+  if (!GA_ID) return;
+
+  // Prevent duplicate Analytics scripts
   if (document.getElementById("google-analytics")) return;
 
   window[`ga-disable-${GA_ID}`] = false;
+
   window.dataLayer = window.dataLayer || [];
 
   window.gtag = function () {
@@ -20,6 +38,7 @@ function enableAnalytics() {
 
   window.gtag("js", new Date());
 
+  // Analytics consent and advertising restrictions
   window.gtag("consent", "default", {
     analytics_storage: "granted",
     ad_storage: "denied",
@@ -27,6 +46,7 @@ function enableAnalytics() {
     ad_personalization: "denied"
   });
 
+  // Privacy-focused Analytics configuration
   window.gtag("config", GA_ID, {
     send_page_view: false,
     allow_google_signals: false,
@@ -39,32 +59,48 @@ function enableAnalytics() {
     cookie_update: false
   });
 
+  // Send a generic page view
   window.gtag("event", "page_view", {
     page_location: window.location.origin + "/",
     page_title: "Tasbih Counter",
     page_referrer: ""
   });
 
+  // Load Google Analytics script
   const script = document.createElement("script");
 
   script.id = "google-analytics";
   script.async = true;
+  script.referrerPolicy = "no-referrer";
+
   script.src =
-    "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+    "https://www.googletagmanager.com/gtag/js?id=" +
+    GA_ID;
 
   document.head.appendChild(script);
 }
 
+// Disable Google Analytics
+function disableAnalytics() {
+  if (GA_ID) {
+    window[`ga-disable-${GA_ID}`] = true;
+  }
+}
+
+// Remove Google Analytics cookies
 function removeAnalyticsCookies() {
   document.cookie.split(";").forEach((cookie) => {
     const name = cookie.split("=")[0].trim();
 
     if (name === "_ga" || name.startsWith("_ga_")) {
+      // Remove host-level cookie
       document.cookie =
         name + "=; Max-Age=0; path=/";
 
+      // Remove domain-level cookie
       document.cookie =
-        name + "=; Max-Age=0; path=/; domain=" +
+        name +
+        "=; Max-Age=0; path=/; domain=" +
         window.location.hostname;
     }
   });
@@ -77,15 +113,17 @@ export default function CookieConsent() {
 
   const [show, setShow] = useState(!consent);
 
+  // Apply saved consent preference
   useEffect(() => {
     if (consent === "accepted") {
       enableAnalytics();
     } else {
-      window[`ga-disable-${GA_ID}`] = true;
+      disableAnalytics();
       removeAnalyticsCookies();
     }
   }, [consent]);
 
+  // Accept Analytics cookies
   function acceptCookies() {
     localStorage.setItem(
       "analytics-consent",
@@ -96,19 +134,20 @@ export default function CookieConsent() {
     setShow(false);
   }
 
+  // Decline or withdraw Analytics consent
   function declineCookies() {
     localStorage.setItem(
       "analytics-consent",
       "declined"
     );
 
-    window[`ga-disable-${GA_ID}`] = true;
-
+    disableAnalytics();
     removeAnalyticsCookies();
 
     setConsent("declined");
     setShow(false);
 
+    // Reload to unload the Analytics script
     if (document.getElementById("google-analytics")) {
       window.location.reload();
     }
