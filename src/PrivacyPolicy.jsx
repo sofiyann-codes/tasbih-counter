@@ -179,23 +179,36 @@ export default function PrivacyPolicy() {
 
       <h2>10. Contact</h2>
 
-      <p>
-        For privacy questions, feedback or
-        account-related data requests, please
-        contact the developer.
-      </p>
+<p>
+  For privacy questions, feedback or
+  account-related data requests, please
+  contact the developer.
+</p>
 
-      <p>
-        Developer: Mohammed Sofiyan Pasha
-      </p>
+<p>
+  <strong>Developer:</strong> Mohammed Sofiyan Pasha
+</p>
 
-      <a
-        href="https://sofiyann-codes.github.io/"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Contact Developer
-      </a>
+<a
+  href="https://sofiyann-codes.github.io/"
+  target="_blank"
+  rel="noopener noreferrer"
+  style={{
+    display: "inline-block",
+    backgroundColor: "#c9a227",
+    color: "#000000",
+    padding: "12px 24px",
+    borderRadius: "8px",
+    textDecoration: "none",
+    fontWeight: "bold",
+    marginTop: "10px",
+    marginBottom: "20px",
+    visibility: "visible",
+    opacity: 1
+  }}
+>
+  Contact Developer ↗
+</a>
 
       <h2>11. Changes to This Policy</h2>
 
