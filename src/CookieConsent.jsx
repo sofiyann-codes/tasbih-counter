@@ -1,6 +1,5 @@
-
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import "./CookieConsent.css";
 
 // Website domains
@@ -22,13 +21,19 @@ const GA_ID =
 
 // Enable Google Analytics
 function enableAnalytics() {
-  // Disable Analytics on localhost and other domains
-  if (!GA_ID) return;
+
+  // Allow Analytics only on the homepage
+  if (!GA_ID || window.location.pathname !== "/") {
+    return;
+  }
+
+  // Enable Analytics
+  window[`ga-disable-${GA_ID}`] = false;
 
   // Prevent duplicate Analytics scripts
-  if (document.getElementById("google-analytics")) return;
-
-  window[`ga-disable-${GA_ID}`] = false;
+  if (document.getElementById("google-analytics")) {
+    return;
+  }
 
   window.dataLayer = window.dataLayer || [];
 
@@ -36,15 +41,41 @@ function enableAnalytics() {
     window.dataLayer.push(arguments);
   };
 
-  window.gtag("js", new Date());
-
-  // Analytics consent and advertising restrictions
+  // Default consent restrictions
   window.gtag("consent", "default", {
+    analytics_storage: "denied",
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied"
+  });
+
+  // Grant only Analytics consent
+  window.gtag("consent", "update", {
     analytics_storage: "granted",
     ad_storage: "denied",
     ad_user_data: "denied",
     ad_personalization: "denied"
   });
+
+  // Additional privacy restrictions
+  window.gtag("set", "allow_google_signals", false);
+
+  window.gtag(
+    "set",
+    "allow_ad_personalization_signals",
+    false
+  );
+
+  window.gtag("set", "ads_data_redaction", true);
+
+  // Use generic page information
+  window.gtag("set", {
+    page_location: window.location.origin + "/",
+    page_title: "Tasbih Counter",
+    page_referrer: ""
+  });
+
+  window.gtag("js", new Date());
 
   // Privacy-focused Analytics configuration
   window.gtag("config", GA_ID, {
@@ -59,8 +90,9 @@ function enableAnalytics() {
     cookie_update: false
   });
 
-  // Send a generic page view
+  // Send only a generic homepage page view
   window.gtag("event", "page_view", {
+    send_to: GA_ID,
     page_location: window.location.origin + "/",
     page_title: "Tasbih Counter",
     page_referrer: ""
@@ -117,21 +149,38 @@ function removeAnalyticsCookies() {
 }
 
 export default function CookieConsent() {
+
+  // Detect React page navigation
+  const location = useLocation();
+
   const [consent, setConsent] = useState(
     () => localStorage.getItem("analytics-consent")
   );
 
   const [show, setShow] = useState(!consent);
 
-  // Apply saved consent preference
+  // Apply consent and check current page
   useEffect(() => {
-    if (consent === "accepted") {
+
+    if (
+      consent === "accepted" &&
+      location.pathname === "/"
+    ) {
       enableAnalytics();
     } else {
       disableAnalytics();
-      removeAnalyticsCookies();
+
+      if (consent !== "accepted") {
+        removeAnalyticsCookies();
+      }
     }
-  }, [consent]);
+
+    // Disable Analytics when leaving the route
+    return () => {
+      disableAnalytics();
+    };
+
+  }, [consent, location.pathname]);
 
   // Accept Analytics cookies
   function acceptCookies() {
