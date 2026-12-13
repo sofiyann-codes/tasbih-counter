@@ -1,4 +1,3 @@
-
 require("dotenv").config();
 
 const express = require("express");
@@ -14,6 +13,7 @@ app.use(
       "http://localhost:5173",
       "http://localhost:5174",
       "https://tasbih-counter-1ny.pages.dev",
+      "https://privacy-preview.tasbih-counter-1ny.pages.dev",
     ],
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
@@ -102,4 +102,3 @@ async function startServer() {
 }
 
 startServer();
-
