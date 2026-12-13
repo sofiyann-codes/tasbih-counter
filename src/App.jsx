@@ -1005,6 +1005,11 @@ function HomePage() {
             View Source Code on GitHub
           </a>
         </p>
+        <p>
+  <Link to="/privacy-policy">
+    Privacy Policy
+  </Link>
+</p>
         <span>۞</span>
       </footer>
     </main>
