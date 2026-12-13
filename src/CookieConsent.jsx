@@ -89,19 +89,29 @@ function disableAnalytics() {
 
 // Remove Google Analytics cookies
 function removeAnalyticsCookies() {
+  const domains = [
+    window.location.hostname,
+    LIVE_DOMAIN,
+    "." + LIVE_DOMAIN
+  ];
+
   document.cookie.split(";").forEach((cookie) => {
     const name = cookie.split("=")[0].trim();
 
     if (name === "_ga" || name.startsWith("_ga_")) {
-      // Remove host-level cookie
-      document.cookie =
-        name + "=; Max-Age=0; path=/";
 
-      // Remove domain-level cookie
+      // Remove host-only cookies
       document.cookie =
         name +
-        "=; Max-Age=0; path=/; domain=" +
-        window.location.hostname;
+        "=; Max-Age=0; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+
+      // Remove domain-level cookies
+      domains.forEach((domain) => {
+        document.cookie =
+          name +
+          "=; Max-Age=0; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=" +
+          domain;
+      });
     }
   });
 }
@@ -141,7 +151,10 @@ export default function CookieConsent() {
       "declined"
     );
 
+    // Stop Analytics
     disableAnalytics();
+
+    // Remove Analytics cookies
     removeAnalyticsCookies();
 
     setConsent("declined");
