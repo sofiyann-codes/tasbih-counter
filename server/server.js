@@ -16,6 +16,8 @@ app.use(
       "http://localhost:4173",
       "https://tasbih-counter-1ny.pages.dev",
       "https://privacy-preview.tasbih-counter-1ny.pages.dev",
+      "https://65009cdb.tasbih-counter-1ny.pages.dev",
+      "https://pwa-development.tasbih-counter-1ny.pages.dev",
     ],
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
