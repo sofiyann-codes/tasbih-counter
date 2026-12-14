@@ -1,3 +1,4 @@
+
 require("dotenv").config();
 
 const express = require("express");
@@ -12,6 +13,7 @@ app.use(
     origin: [
       "http://localhost:5173",
       "http://localhost:5174",
+      "http://localhost:4173",
       "https://tasbih-counter-1ny.pages.dev",
       "https://privacy-preview.tasbih-counter-1ny.pages.dev",
     ],
