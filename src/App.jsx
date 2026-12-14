@@ -17,6 +17,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Link, useNavigate } from "react-router-dom";
 import api from "./api";
 import "./App.css";
+import InstallApp from "./InstallApp";
 
 const tasbihList = [
   {
@@ -589,6 +590,7 @@ function HomePage() {
         </a>
 
         <div className="nav-actions">
+          <InstallApp />
           {profile ? (
             <div className="profile-menu">
               <button

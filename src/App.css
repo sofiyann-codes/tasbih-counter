@@ -1551,3 +1551,45 @@ button {
     height: 34px;
   }
 }
+
+/* PWA Install Button */
+
+.install-app-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border: 1px solid #c9a84c;
+  border-radius: 10px;
+  background: rgba(201, 168, 76, 0.08);
+  color: #c9a84c;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.install-app-button:hover {
+  background: rgba(201, 168, 76, 0.18);
+  border-color: #d4af37;
+}
+
+.light .install-app-button {
+  color: #80621b;
+  border-color: #b99a45;
+}
+
+@media (max-width: 600px) {
+  .install-app-button {
+    padding: 8px 10px;
+    font-size: 11px;
+    gap: 5px;
+  }
+
+  .install-app-button svg {
+    width: 14px;
+    height: 14px;
+  }
+}
