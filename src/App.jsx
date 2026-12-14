@@ -1,3 +1,4 @@
+
 import { useEffect, useState, useRef } from "react";
 import {
   Moon,
@@ -40,7 +41,7 @@ const tasbihList = [
   },
   {
     name: "Astaghfirullah",
-    arabic: "أَسْتَغْفِرُ اللَّهَ",
+    arabic: "أَسْتَغْفِرُ اللَّهِ",
     meaning: "I seek forgiveness from Allah",
     target: 100,
   },
@@ -58,28 +59,123 @@ const tasbihList = [
   },
 ];
 
-
 const dailyDhikrSchedule = [
-  { time: "Morning (after Fajr)", dhikr: "Ayatul Kursi", slug: "ayatul-kursi", count: "1×", source: "Sahih al-Bukhari 5010" },
-  { time: "Morning", dhikr: "SubhanAllah wa bihamdihi", slug: "subhanallah-wa-bihamdihi", count: "100×", source: "Sahih Muslim 2692" },
-  { time: "Morning", dhikr: "Hasbiyallahu la ilaha illa hu, alayhi tawakkaltu", slug: "hasbiyallahu-la-ilaha-illa-hu-alayhi-tawakkaltu", count: "7×", source: "Abu Dawud 5081" },
-  { time: "After each prayer", dhikr: "SubhanAllah, Alhamdulillah, Allahu Akbar", slug: "subhanallah-alhamdulillah-allahu-akbar", count: "33× each", source: "Sahih Muslim 597" },
-  { time: "After each prayer", dhikr: "Ayatul Kursi", slug: "ayatul-kursi", count: "1×", source: "Al-Nasai, Al-Kubra" },
-  { time: "Evening (after Asr/Maghrib)", dhikr: "SubhanAllah wa bihamdihi", slug: "subhanallah-wa-bihamdihi", count: "100×", source: "Sahih Muslim 2692" },
-  { time: "Before sleeping", dhikr: "Bismika Allahumma amutu wa ahya", slug: "bismika-allahumma-amutu-wa-ahya", count: "1×", source: "Sahih al-Bukhari 6312" },
-  { time: "Before sleeping", dhikr: "Surah Al-Ikhlas, Al-Falaq, An-Nas", slug: "surah-al-ikhlas-al-falaq-an-nas", count: "3× each", source: "Sahih al-Bukhari 5017" },
-  { time: "In difficulty", dhikr: "Hasbunallah wa nimal wakeel", slug: "hasbunallah-wa-nimal-wakeel", count: "As needed", source: "Sahih al-Bukhari 4563" },
-  { time: "Anytime", dhikr: "La hawla wa la quwwata illa billah", slug: "la-hawla-wa-la-quwwata-illa-billah", count: "As needed", source: "Sahih al-Bukhari 6384" },
-  { time: "Seeking forgiveness", dhikr: "Astaghfirullah", slug: "astaghfirullah", count: "As often as possible", source: "Sahih al-Bukhari 6307" },
+  {
+    time: "Morning (after Fajr)",
+    dhikr: "Ayatul Kursi",
+    slug: "ayatul-kursi",
+    count: "1×",
+    source: "Sahih al-Bukhari 5010",
+  },
+  {
+    time: "Morning",
+    dhikr: "SubhanAllah wa bihamdihi",
+    slug: "subhanallah-wa-bihamdihi",
+    count: "100×",
+    source: "Sahih Muslim 2692",
+  },
+  {
+    time: "Morning",
+    dhikr: "Hasbiyallahu la ilaha illa hu, alayhi tawakkaltu",
+    slug: "hasbiyallahu-la-ilaha-illa-hu-alayhi-tawakkaltu",
+    count: "7×",
+    source: "Abu Dawud 5081",
+  },
+  {
+    time: "After each prayer",
+    dhikr: "SubhanAllah, Alhamdulillah, Allahu Akbar",
+    slug: "subhanallah-alhamdulillah-allahu-akbar",
+    count: "33× each",
+    source: "Sahih Muslim 597",
+  },
+  {
+    time: "After each prayer",
+    dhikr: "Ayatul Kursi",
+    slug: "ayatul-kursi",
+    count: "1×",
+    source: "Al-Nasai, Al-Kubra",
+  },
+  {
+    time: "Evening (after Asr/Maghrib)",
+    dhikr: "SubhanAllah wa bihamdihi",
+    slug: "subhanallah-wa-bihamdihi",
+    count: "100×",
+    source: "Sahih Muslim 2692",
+  },
+  {
+    time: "Before sleeping",
+    dhikr: "Bismika Allahumma amutu wa ahya",
+    slug: "bismika-allahumma-amutu-wa-ahya",
+    count: "1×",
+    source: "Sahih al-Bukhari 6312",
+  },
+  {
+    time: "Before sleeping",
+    dhikr: "Surah Al-Ikhlas, Al-Falaq, An-Nas",
+    slug: "surah-al-ikhlas-al-falaq-an-nas",
+    count: "3× each",
+    source: "Sahih al-Bukhari 5017",
+  },
+  {
+    time: "In difficulty",
+    dhikr: "Hasbunallah wa nimal wakeel",
+    slug: "hasbunallah-wa-nimal-wakeel",
+    count: "As needed",
+    source: "Sahih al-Bukhari 4563",
+  },
+  {
+    time: "Anytime",
+    dhikr: "La hawla wa la quwwata illa billah",
+    slug: "la-hawla-wa-la-quwwata-illa-billah",
+    count: "As needed",
+    source: "Sahih al-Bukhari 6384",
+  },
+  {
+    time: "Seeking forgiveness",
+    dhikr: "Astaghfirullah",
+    slug: "astaghfirullah",
+    count: "As often as possible",
+    source: "Sahih al-Bukhari 6307",
+  },
 ];
 
 const situationalDhikr = [
-  { situation: "Starting any task", arabic: "بِسْمِ اللَّهِ", transliteration: "Bismillah", meaning: "In the name of Allah" },
-  { situation: "Seeing something good", arabic: "سُبْحَانَ اللَّهِ", transliteration: "SubhanAllah", meaning: "Glory be to Allah" },
-  { situation: "Expressing gratitude", arabic: "الْحَمْدُ لِلَّهِ", transliteration: "Alhamdulillah", meaning: "All praise is for Allah" },
-  { situation: "Expressing intention", arabic: "إِنْ شَاءَ اللَّهُ", transliteration: "Insha Allah", meaning: "If Allah wills" },
-  { situation: "Hearing bad news", arabic: "إِنَّا لِلّهِ وَإِنَّـا إِلَيْهِ رَاجِعونَ", transliteration: "Inna lillahi wa inna ilayhi raji'un", meaning: "To Allah we belong and to Him we return" },
-  { situation: "Seeking forgiveness", arabic: "أَسْتَغْفِرُ اللَّهَ", transliteration: "Astaghfirullah", meaning: "I seek forgiveness from Allah" },
+  {
+    situation: "Starting any task",
+    arabic: "بِسْمِ اللَّهِ",
+    transliteration: "Bismillah",
+    meaning: "In the name of Allah",
+  },
+  {
+    situation: "Seeing something good",
+    arabic: "سُبْحَانَ اللَّهِ",
+    transliteration: "SubhanAllah",
+    meaning: "Glory be to Allah",
+  },
+  {
+    situation: "Expressing gratitude",
+    arabic: "الْحَمْدُ لِلَّهِ",
+    transliteration: "Alhamdulillah",
+    meaning: "All praise is for Allah",
+  },
+  {
+    situation: "Expressing intention",
+    arabic: "إِنْ شَاءَ اللَّهُ",
+    transliteration: "Insha Allah",
+    meaning: "If Allah wills",
+  },
+  {
+    situation: "Hearing bad news",
+    arabic: "إِنَّا لِلّهِ وَإِنَّـا إِلَيْهِ رَاجِعونَ",
+    transliteration: "Inna lillahi wa inna ilayhi raji'un",
+    meaning: "To Allah we belong and to Him we return",
+  },
+  {
+    situation: "Seeking forgiveness",
+    arabic: "أَسْتَغْفِرُ اللَّهَ",
+    transliteration: "Astaghfirullah",
+    meaning: "I seek forgiveness from Allah",
+  },
 ];
 
 const STORAGE_KEY = "tasbih-counter-data";
@@ -130,12 +226,24 @@ function loadData() {
 
 function HomePage() {
   const navigate = useNavigate();
+
+  // Detect browser vibration support.
+  const supportsVibration =
+    typeof navigator !== "undefined" &&
+    typeof navigator.vibrate === "function";
+
   const [initialData] = useState(loadData);
-  const [authToken] = useState(() => localStorage.getItem("tasbih-token"));
+
+  const [authToken] = useState(() =>
+    localStorage.getItem("tasbih-token")
+  );
+
   const [syncReady, setSyncReady] = useState(
     () => !localStorage.getItem("tasbih-token")
   );
+
   const [syncMessage, setSyncMessage] = useState("");
+
   const [profile, setProfile] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem("tasbih-user")) || null;
@@ -143,13 +251,16 @@ function HomePage() {
       return null;
     }
   });
+
   const [showProfile, setShowProfile] = useState(false);
 
   const [selected, setSelected] = useState(0);
   const [counts, setCounts] = useState(initialData.counts);
+
   const [customTargets, setCustomTargets] = useState(
     initialData.customTargets
   );
+
   const [darkMode, setDarkMode] = useState(initialData.darkMode);
   const [totalToday, setTotalToday] = useState(initialData.totalToday);
 
@@ -175,7 +286,7 @@ function HomePage() {
   const progress = Math.min((count / target) * 100, 100);
   const completed = count >= target;
 
-  // Verify the token and load the current user's profile from the backend.
+  // Verify the token and load the user's profile.
   useEffect(() => {
     const token = localStorage.getItem("tasbih-token");
 
@@ -189,9 +300,11 @@ function HomePage() {
     async function loadProfile() {
       try {
         const response = await api.get("/auth/me");
+
         if (cancelled) return;
 
         setProfile(response.data.user);
+
         localStorage.setItem(
           "tasbih-user",
           JSON.stringify(response.data.user)
@@ -219,13 +332,14 @@ function HomePage() {
   function handleLogout() {
     localStorage.removeItem("tasbih-token");
     localStorage.removeItem("tasbih-user");
+
     setProfile(null);
     setShowProfile(false);
+
     window.location.assign("/");
   }
 
-  // When a logged-in user opens the counter, load their saved data from MongoDB.
-  // Visitors without an account continue using local storage only.
+  // Load saved Tasbih progress from MongoDB.
   useEffect(() => {
     if (!authToken) {
       setSyncReady(true);
@@ -237,39 +351,63 @@ function HomePage() {
     async function loadRemoteData() {
       try {
         const response = await api.get("/tasbih");
+
         if (cancelled) return;
 
         const data = response.data?.tasbihData || {};
         const isToday = data.savedDate === getToday();
 
-        setCounts(data.counts && typeof data.counts === "object" ? data.counts : {});
+        setCounts(
+          data.counts && typeof data.counts === "object"
+            ? data.counts
+            : {}
+        );
+
         setCustomTargets(
           data.customTargets && typeof data.customTargets === "object"
             ? data.customTargets
             : {}
         );
-        if (typeof data.darkMode === "boolean") setDarkMode(data.darkMode);
+
+        if (typeof data.darkMode === "boolean") {
+          setDarkMode(data.darkMode);
+        }
+
         setTotalToday(isToday ? Number(data.totalToday) || 0 : 0);
-        if (typeof data.soundEnabled === "boolean") setSoundEnabled(data.soundEnabled);
-        if (typeof data.vibrationEnabled === "boolean") setVibrationEnabled(data.vibrationEnabled);
-        if (typeof data.beadMode === "boolean") setBeadMode(data.beadMode);
+
+        if (typeof data.soundEnabled === "boolean") {
+          setSoundEnabled(data.soundEnabled);
+        }
+
+        if (typeof data.vibrationEnabled === "boolean") {
+          setVibrationEnabled(data.vibrationEnabled);
+        }
+
+        if (typeof data.beadMode === "boolean") {
+          setBeadMode(data.beadMode);
+        }
 
         setSyncMessage("Progress synced to your account");
         setSyncReady(true);
       } catch (error) {
         if (cancelled) return;
+
         console.error("Unable to load saved Tasbih progress:", error);
+
         setSyncMessage("Could not load cloud progress");
-        // Do not overwrite cloud data if loading it failed.
+
+        // Do not overwrite cloud data if loading failed.
       }
     }
 
     loadRemoteData();
+
     return () => {
       cancelled = true;
     };
   }, [authToken]);
 
+  // Save progress locally for offline usage.
   useEffect(() => {
     try {
       localStorage.setItem(
@@ -298,7 +436,7 @@ function HomePage() {
     beadMode,
   ]);
 
-  // Debounce cloud saves so rapid taps do not create a request for every click.
+  // Save progress to MongoDB with a debounce.
   useEffect(() => {
     if (!authToken || !syncReady) return;
 
@@ -316,10 +454,14 @@ function HomePage() {
             beadMode,
           },
         });
+
         setSyncMessage("Progress synced to your account");
       } catch (error) {
         console.error("Unable to save Tasbih progress:", error);
-        setSyncMessage("Cloud save failed; progress remains on this device");
+
+        setSyncMessage(
+          "Cloud save failed; progress remains on this device"
+        );
       }
     }, 600);
 
@@ -336,6 +478,7 @@ function HomePage() {
     beadMode,
   ]);
 
+  // Desktop keyboard shortcuts.
   useEffect(() => {
     function handleKeyDown(event) {
       const tag = event.target.tagName;
@@ -366,6 +509,7 @@ function HomePage() {
     };
   }, [selected, counts, target, totalToday]);
 
+  // Clean up celebration timer.
   useEffect(() => {
     return () => {
       if (celebrationTimerRef.current) {
@@ -397,9 +541,14 @@ function HomePage() {
       const gain = context.createGain();
 
       oscillator.type = "sine";
-      oscillator.frequency.setValueAtTime(880, context.currentTime);
+
+      oscillator.frequency.setValueAtTime(
+        880,
+        context.currentTime
+      );
 
       gain.gain.setValueAtTime(0.08, context.currentTime);
+
       gain.gain.exponentialRampToValueAtTime(
         0.001,
         context.currentTime + 0.12
@@ -415,8 +564,9 @@ function HomePage() {
     }
   }
 
+  // Vibrate only on supported devices.
   function vibrate() {
-    if (vibrationEnabled && "vibrate" in navigator) {
+    if (vibrationEnabled && supportsVibration) {
       navigator.vibrate(25);
     }
   }
@@ -485,6 +635,7 @@ function HomePage() {
     }));
 
     setTotalToday((previous) => Math.max(0, previous - count));
+
     setCelebration(false);
     setHistory([]);
   }
@@ -523,10 +674,12 @@ function HomePage() {
 
   function renderBeads() {
     const beadCount = Math.min(target, 100);
+
     const activeBeads = Math.min(
       Math.floor((count / target) * beadCount),
       beadCount
     );
+
     const beadSize = Math.min(4.5, 220 / beadCount);
 
     return (
@@ -591,12 +744,15 @@ function HomePage() {
 
         <div className="nav-actions">
           <InstallApp />
+
           {profile ? (
             <div className="profile-menu">
               <button
                 type="button"
                 className="action-button auth-nav-button"
-                onClick={() => setShowProfile((previous) => !previous)}
+                onClick={() =>
+                  setShowProfile((previous) => !previous)
+                }
                 aria-expanded={showProfile}
                 aria-haspopup="true"
               >
@@ -607,14 +763,21 @@ function HomePage() {
                 <div className="profile-dropdown">
                   <strong>{profile.name}</strong>
                   <span>{profile.email}</span>
-                  <button type="button" onClick={handleLogout}>
+
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                  >
                     Log out
                   </button>
                 </div>
               )}
             </div>
           ) : (
-            <Link to="/login" className="action-button auth-nav-button">
+            <Link
+              to="/login"
+              className="action-button auth-nav-button"
+            >
               Log in
             </Link>
           )}
@@ -625,7 +788,11 @@ function HomePage() {
           </span>
 
           {authToken && syncMessage && (
-            <span className="section-label" role="status" aria-live="polite">
+            <span
+              className="section-label"
+              role="status"
+              aria-live="polite"
+            >
               {syncMessage}
             </span>
           )}
@@ -662,11 +829,16 @@ function HomePage() {
         <aside className="tasbih-sidebar">
           <div className="section-heading">
             <div>
-              <span className="section-label">YOUR COLLECTION</span>
+              <span className="section-label">
+                YOUR COLLECTION
+              </span>
+
               <h2>Choose Dhikr</h2>
             </div>
 
-            <span className="count-badge">{tasbihList.length}</span>
+            <span className="count-badge">
+              {tasbihList.length}
+            </span>
           </div>
 
           <div className="tasbih-options">
@@ -699,6 +871,7 @@ function HomePage() {
 
             <p>
               <strong>Remember with intention.</strong>
+
               <span>
                 Every remembrance is a moment of connection.
               </span>
@@ -708,7 +881,9 @@ function HomePage() {
 
         <section className="counter-card">
           <div className="counter-top">
-            <span className="section-label">CURRENT RECITATION</span>
+            <span className="section-label">
+              CURRENT RECITATION
+            </span>
 
             <button
               className="icon-button subtle-button"
@@ -724,7 +899,9 @@ function HomePage() {
             {currentTasbih.arabic}
           </div>
 
-          <h2 className="current-name">{currentTasbih.name}</h2>
+          <h2 className="current-name">
+            {currentTasbih.name}
+          </h2>
 
           <p className="current-meaning">
             {currentTasbih.meaning}
@@ -735,7 +912,10 @@ function HomePage() {
               renderBeads()
             ) : (
               <div className="circle-ring">
-                <svg className="progress-ring" viewBox="0 0 280 280">
+                <svg
+                  className="progress-ring"
+                  viewBox="0 0 280 280"
+                >
                   <circle
                     className="ring-track"
                     cx="140"
@@ -776,7 +956,10 @@ function HomePage() {
                     </motion.span>
                   </AnimatePresence>
 
-                  <span className="count-caption">TAP TO COUNT</span>
+                  <span className="count-caption">
+                    TAP TO COUNT
+                  </span>
+
                   <span className="count-divider" />
 
                   <span className="target-text">
@@ -808,7 +991,10 @@ function HomePage() {
             />
           </div>
 
-          <p className="progress-message" aria-live="polite">
+          <p
+            className="progress-message"
+            aria-live="polite"
+          >
             {completed
               ? "Alhamdulillah! You've reached your target."
               : (target - count).toLocaleString() +
@@ -824,7 +1010,11 @@ function HomePage() {
                 exit={{ opacity: 0, scale: 0.85 }}
               >
                 <Trophy size={20} />
-                <span>Alhamdulillah! Target completed!</span>
+
+                <span>
+                  Alhamdulillah! Target completed!
+                </span>
+
                 <Sparkles size={18} />
               </motion.div>
             )}
@@ -860,15 +1050,24 @@ function HomePage() {
 
           <div className="extra-controls">
             <button
-              className={"action-button " + (beadMode ? "active-control" : "")}
-              onClick={() => setBeadMode((previous) => !previous)}
+              className={
+                "action-button " +
+                (beadMode ? "active-control" : "")
+              }
+              onClick={() =>
+                setBeadMode((previous) => !previous)
+              }
             >
               <CircleDot size={16} />
+
               {beadMode ? "Classic mode" : "Bead mode"}
             </button>
 
             <button
-              className={"action-button " + (soundEnabled ? "active-control" : "")}
+              className={
+                "action-button " +
+                (soundEnabled ? "active-control" : "")
+              }
               onClick={toggleSound}
             >
               {soundEnabled ? (
@@ -876,21 +1075,25 @@ function HomePage() {
               ) : (
                 <VolumeX size={16} />
               )}
+
               Sound
             </button>
 
-            <button
-              className={
-                "action-button " +
-                (vibrationEnabled ? "active-control" : "")
-              }
-              onClick={() =>
-                setVibrationEnabled((previous) => !previous)
-              }
-            >
-              <Vibrate size={16} />
-              Vibration
-            </button>
+            {/* Show vibration only on supported devices. */}
+            {supportsVibration && (
+              <button
+                className={
+                  "action-button " +
+                  (vibrationEnabled ? "active-control" : "")
+                }
+                onClick={() =>
+                  setVibrationEnabled((previous) => !previous)
+                }
+              >
+                <Vibrate size={16} />
+                Vibration
+              </button>
+            )}
           </div>
 
           <p className="keyboard-hint">
@@ -904,7 +1107,10 @@ function HomePage() {
           <span className="stat-icon">۞</span>
 
           <div>
-            <span className="stat-label">TOTAL RECITATIONS</span>
+            <span className="stat-label">
+              TOTAL RECITATIONS
+            </span>
+
             <strong>{totalToday.toLocaleString()}</strong>
             <small>Today</small>
           </div>
@@ -914,7 +1120,10 @@ function HomePage() {
           <span className="stat-icon">◎</span>
 
           <div>
-            <span className="stat-label">CURRENT DHIKR</span>
+            <span className="stat-label">
+              CURRENT DHIKR
+            </span>
+
             <strong>{count.toLocaleString()}</strong>
             <small>{currentTasbih.name}</small>
           </div>
@@ -924,19 +1133,27 @@ function HomePage() {
           <span className="stat-icon">✧</span>
 
           <div>
-            <span className="stat-label">TARGET PROGRESS</span>
+            <span className="stat-label">
+              TARGET PROGRESS
+            </span>
+
             <strong>{Math.round(progress)}%</strong>
             <small>For the selected Dhikr</small>
           </div>
         </article>
       </section>
 
-
       <section className="dhikr-library">
         <div className="library-heading">
-          <span className="section-label">YOUR DAILY ROUTINE</span>
+          <span className="section-label">
+            YOUR DAILY ROUTINE
+          </span>
+
           <h2>Your Dhikr List by Time of Day</h2>
-          <p>Keep your daily remembrance organized throughout the day.</p>
+
+          <p>
+            Keep your daily remembrance organized throughout the day.
+          </p>
         </div>
 
         <div className="dhikr-table-wrap">
@@ -949,10 +1166,12 @@ function HomePage() {
                 <th>Source</th>
               </tr>
             </thead>
+
             <tbody>
               {dailyDhikrSchedule.map((item, index) => (
                 <tr key={`${item.time}-${index}`}>
                   <td>{item.time}</td>
+
                   <td className="dhikr-table-name">
                     <Link
                       className="dhikr-link"
@@ -960,6 +1179,7 @@ function HomePage() {
                       onClick={(event) => {
                         if (!localStorage.getItem("tasbih-token")) {
                           event.preventDefault();
+
                           navigate("/login", {
                             state: {
                               from: `/dhikr/${item.slug}`,
@@ -972,8 +1192,16 @@ function HomePage() {
                       {item.dhikr}
                     </Link>
                   </td>
-                  <td><span className="dhikr-count-badge">{item.count}</span></td>
-                  <td className="dhikr-source">{item.source}</td>
+
+                  <td>
+                    <span className="dhikr-count-badge">
+                      {item.count}
+                    </span>
+                  </td>
+
+                  <td className="dhikr-source">
+                    {item.source}
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -983,16 +1211,33 @@ function HomePage() {
 
       <section className="dhikr-library situations-section">
         <div className="library-heading">
-          <span className="section-label">REMEMBRANCE IN EVERY MOMENT</span>
+          <span className="section-label">
+            REMEMBRANCE IN EVERY MOMENT
+          </span>
+
           <h2>Dhikr for Specific Situations</h2>
+
           <p>Short remembrances for everyday moments.</p>
         </div>
 
         <div className="situational-grid">
           {situationalDhikr.map((item) => (
-            <article className="situation-card" key={item.situation}>
-              <span className="situation-label">{item.situation}</span>
-              <div className="situation-arabic" lang="ar" dir="rtl">{item.arabic}</div>
+            <article
+              className="situation-card"
+              key={item.situation}
+            >
+              <span className="situation-label">
+                {item.situation}
+              </span>
+
+              <div
+                className="situation-arabic"
+                lang="ar"
+                dir="rtl"
+              >
+                {item.arabic}
+              </div>
+
               <h3>{item.transliteration}</h3>
               <p>{item.meaning}</p>
             </article>
@@ -1002,23 +1247,36 @@ function HomePage() {
 
       <footer className="footer">
         <span>بِسْمِ اللَّهِ</span>
+
         <p>Made with intention, for remembrance.</p>
+
         <p>
           Built by{" "}
-          <a href="https://sofiyann-codes.github.io/" target="_blank" rel="noopener noreferrer">
+          <a
+            href="https://sofiyann-codes.github.io/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Mohammed Sofiyan Pasha
           </a>
         </p>
+
         <p>
-          <a href="https://github.com/sofiyann-codes/tasbih-counter" target="_blank" rel="noopener noreferrer">
+          <a
+            href="https://github.com/sofiyann-codes/tasbih-counter"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             View Source Code on GitHub
           </a>
         </p>
+
         <p>
-  <Link to="/privacy-policy">
-    Privacy Policy
-  </Link>
-</p>
+          <Link to="/privacy-policy">
+            Privacy Policy
+          </Link>
+        </p>
+
         <span>۞</span>
       </footer>
     </main>
@@ -1026,4 +1284,3 @@ function HomePage() {
 }
 
 export default HomePage;
-

@@ -1593,3 +1593,150 @@ button {
     height: 14px;
   }
 }
+
+
+/* =========================================
+   PWA MOBILE AND IPHONE IMPROVEMENTS
+========================================= */
+
+/* Full-screen safe area support */
+
+.app {
+  --page-padding: 7%;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  padding-top: env(safe-area-inset-top, 0px);
+
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+
+  padding-left: max(
+    var(--page-padding),
+    env(safe-area-inset-left, 0px)
+  );
+
+  padding-right: max(
+    var(--page-padding),
+    env(safe-area-inset-right, 0px)
+  );
+}
+
+/* Tablet safe area */
+
+@media (max-width: 900px) {
+  .app {
+    --page-padding: 4%;
+  }
+}
+
+/* Mobile safe area */
+
+@media (max-width: 600px) {
+  .app {
+    --page-padding: 14px;
+  }
+
+  .navbar {
+    flex-wrap: wrap;
+  }
+
+  .nav-actions {
+    gap: 8px;
+  }
+
+  .counter-actions,
+  .extra-controls {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .counter-actions .action-button,
+  .extra-controls .action-button {
+    min-height: 40px;
+  }
+
+  .footer {
+    padding-bottom: 80px;
+  }
+}
+
+/* Extra-small mobile devices */
+
+@media (max-width: 360px) {
+  .app {
+    --page-padding: 10px;
+  }
+
+  .nav-actions {
+    gap: 6px;
+  }
+}
+
+/* Hide keyboard instructions on touchscreens */
+
+@media (hover: none) and (pointer: coarse) {
+  .keyboard-hint {
+    display: none;
+  }
+
+  .count-button,
+  .bead-center {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
+/* Installed PWA display */
+
+@media (display-mode: standalone) {
+  .install-app-button {
+    display: none;
+  }
+}
+
+/* Dhikr reading page safe area */
+
+.dhikr-detail-page {
+  padding-top: calc(
+    32px + env(safe-area-inset-top, 0px)
+  );
+
+  padding-bottom: calc(
+    60px + env(safe-area-inset-bottom, 0px)
+  );
+
+  padding-left: max(
+    20px,
+    env(safe-area-inset-left, 0px)
+  );
+
+  padding-right: max(
+    20px,
+    env(safe-area-inset-right, 0px)
+  );
+}
+
+@media (max-width: 600px) {
+  .dhikr-detail-page {
+    padding-top: calc(
+      22px + env(safe-area-inset-top, 0px)
+    );
+
+    padding-bottom: calc(
+      40px + env(safe-area-inset-bottom, 0px)
+    );
+
+    padding-left: max(
+      12px,
+      env(safe-area-inset-left, 0px)
+    );
+
+    padding-right: max(
+      12px,
+      env(safe-area-inset-right, 0px)
+    );
+  }
+}

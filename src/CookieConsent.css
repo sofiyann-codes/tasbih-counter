@@ -1,17 +1,31 @@
 
 .cookie-banner {
   position: fixed;
-  bottom: 20px;
-  right: 20px;
+
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+
+  right: calc(20px + env(safe-area-inset-right, 0px));
+
   width: 380px;
   max-width: calc(100% - 40px);
   box-sizing: border-box;
+
   background: #f7f4eb;
   color: #51452d;
+
   padding: 22px;
   border: 1px solid #b59750;
   border-radius: 16px;
+
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+
+  max-height: calc(
+    100dvh - 40px
+    - env(safe-area-inset-top, 0px)
+    - env(safe-area-inset-bottom, 0px)
+  );
+
+  overflow-y: auto;
   z-index: 9999;
 }
 
@@ -40,11 +54,13 @@
 
 .cookie-actions button {
   flex: 1;
+  min-height: 44px;
   padding: 11px;
   border-radius: 8px;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 .cookie-accept,
@@ -54,26 +70,99 @@
   border: 1px solid #806321;
 }
 
+/* Cookie Settings Button */
+
 .cookie-settings {
   position: fixed;
-  bottom: 12px;
-  left: 12px;
+
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+
+  left: calc(12px + env(safe-area-inset-left, 0px));
+
   background: #f7f4eb;
   color: #51452d;
+
   border: 1px solid #b59750;
   padding: 8px 14px;
   border-radius: 20px;
+
   font-size: 12px;
   cursor: pointer;
+
+  touch-action: manipulation;
   z-index: 9998;
 }
 
+/* Mobile Responsive Design */
+
 @media (max-width: 600px) {
   .cookie-banner {
-    bottom: 15px;
-    right: 15px;
-    left: 15px;
+    bottom: calc(
+      15px + env(safe-area-inset-bottom, 0px)
+    );
+
+    right: max(
+      15px,
+      env(safe-area-inset-right, 0px)
+    );
+
+    left: max(
+      15px,
+      env(safe-area-inset-left, 0px)
+    );
+
     width: auto;
     max-width: none;
+
+    padding: 18px;
+    border-radius: 14px;
+  }
+
+  .cookie-banner h3 {
+    font-size: 17px;
+  }
+
+  .cookie-banner p {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .cookie-actions {
+    gap: 10px;
+  }
+
+  .cookie-actions button {
+    font-size: 13px;
+    min-height: 44px;
+  }
+
+  .cookie-settings {
+    bottom: calc(
+      10px + env(safe-area-inset-bottom, 0px)
+    );
+
+    left: calc(
+      10px + env(safe-area-inset-left, 0px)
+    );
+
+    padding: 8px 12px;
+    font-size: 11px;
+  }
+}
+
+/* Extra Small Mobile Devices */
+
+@media (max-width: 360px) {
+  .cookie-banner {
+    padding: 15px;
+  }
+
+  .cookie-actions {
+    gap: 8px;
+  }
+
+  .cookie-actions button {
+    padding: 10px 8px;
+    font-size: 12px;
   }
 }
