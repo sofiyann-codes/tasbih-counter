@@ -721,7 +721,8 @@ button {
   position: absolute;
   width: 12px;
   height: 12px;
-  transform: translate(-50%, -50%);
+  translate: -50% -50%;
+  pointer-events: none;
   border: 1px solid var(--gold);
   border-radius: 50%;
   background: var(--surface-2);
@@ -730,7 +731,7 @@ button {
 
 .bead-active {
   background: var(--gold);
-  box-shadow: 0 0 10px rgba(214, 179, 106, 0.4);
+  box-shadow: 0 0 4px rgba(214, 179, 106, 0.4);
 }
 
 .bead-center {

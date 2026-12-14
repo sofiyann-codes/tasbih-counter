@@ -521,8 +521,12 @@ function HomePage() {
   }
 
   function renderBeads() {
-    const beadCount = Math.min(target, 33);
-    const activeBeads = Math.min(count, beadCount);
+    const beadCount = Math.min(target, 100);
+    const activeBeads = Math.min(
+      Math.floor((count / target) * beadCount),
+      beadCount
+    );
+    const beadSize = Math.min(4.5, 220 / beadCount);
 
     return (
       <div className="bead-display">
@@ -543,6 +547,8 @@ function HomePage() {
                 style={{
                   left: x + "%",
                   top: y + "%",
+                  width: beadSize + "%",
+                  height: beadSize + "%",
                 }}
                 animate={{
                   scale: index === activeBeads - 1 ? [1, 1.35, 1] : 1,
@@ -563,7 +569,8 @@ function HomePage() {
         </div>
 
         <p className="bead-caption">
-          {activeBeads} of {beadCount} beads
+          {Math.min(count, target)} of {target}{" "}
+          {target <= 100 ? "beads" : "recitations"}
         </p>
       </div>
     );
